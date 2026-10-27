@@ -12,6 +12,11 @@ boards:
       "0.1.0.qfn":
         append:
           EXTRA_DTC_OVERLAY_FILE: boards/nrf55fm20dk_nrf55fm20a_cpuapp_0_1_0_qfn.overlay
+  /.*nrf55fe00dk/.*/:
+    revisions:
+      "0.1.0.qfn":
+        append:
+          EXTRA_DTC_OVERLAY_FILE: boards/nrf55fe00dk_nrf55fe00a_cpuapp_0_1_0_qfn.overlay
   nrf54l15dk/nrf54l15/cpuapp:
     append:
       EXTRA_DTC_OVERLAY_FILE: boards/nrf54l15dk_nrf54l15_cpuapp.overlay

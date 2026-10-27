@@ -4,7 +4,7 @@
 config NORDIC_PD_GPIO_MONITOR
 	bool "Nordic Power Domain GPIO Monitor"
 	default n
-	depends on SOC_NRF54L05 || SOC_NRF54L10 || SOC_NRF54L15 || SOC_NRF55L20 || SOC_NRF55FM20A
+	depends on SOC_NRF54L05 || SOC_NRF54L10 || SOC_NRF54L15 || SOC_NRF55L20 || SOC_NRF55FM20A || SOC_NRF55FE00A
 	help
 	  When enabled, the power domain gpio monitor will be enabled. 
 
@@ -17,13 +17,19 @@ source "subsys/logging/Kconfig.template.log_config"
 config NORDIC_PD_GPIO_MONITOR_PD_SELECT1
 	int "Nordic PD GPIO Monitor for Select Register 1"
 	default 0
+	range 0 11
 	help
-		The value of the PD Select Register 1.
+	  Signal routed to the PDSELECT0 pin (SREGS.PDSELECT.PIN0).
+	  0: disabled (regular GPIO), 1: PD_MAIN, 2: PD_LP, 3: PD_PERI,
+	  4: PD_MCU, 5: PD_RADIO, 6: PD_CRACEN, 7: PwrAboveElv,
+	  8: RequestPwrAboveElv, 9: ExitElv, 10: HpPowerLevel, 11: CleanPower.
 
 config NORDIC_PD_GPIO_MONITOR_PD_SELECT2
 	int "Nordic PD GPIO Monitor for Select Register 2"
 	default 0
+	range 0 11
 	help
-		The value of the PD Select Register 2
+	  Signal routed to the PDSELECT1 pin (SREGS.PDSELECT.PIN1).
+	  Same encoding as NORDIC_PD_GPIO_MONITOR_PD_SELECT1.
 
 endif # NORDIC_PD_GPIO_MONITOR
